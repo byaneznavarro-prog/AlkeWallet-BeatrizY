@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Menú | Alke Wallet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 4.6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- =========================
+         NAVBAR RESPONSIVE
+    ========================= -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <a class="navbar-brand font-weight-bold" href="#">Alke Wallet</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="deposit.html">Depositar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sendmoney.html">Enviar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="transactions.html">Movimientos</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================= -->
+    <div class="app-wrapper">
+      <div class="container">
+        <h1 class="text-center mb-4">Resumen financiero</h1>
+
+        <!-- TARJETAS RESUMEN -->
+        <div class="row">
+          <div class="col-12 mb-3">
+            <div class="summary-card">
+              <small>Saldo disponible</small>
+              <h4 id="saldo">$1000000</h4>
+            </div>
+          </div>
+
+          <div class="col-12 mb-3">
+            <div class="summary-card">
+              <small>Total enviado</small>
+              <h4 id="totalEnviado">$0</h4>
+            </div>
+          </div>
+
+          <div class="col-12 mb-4">
+            <div class="summary-card">
+              <small>Total recibido</small>
+              <h4 id="totalRecibido">$0</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES (mantienen colores Bootstrap originales) -->
+        <a href="#" id="depositBtn" class="btn btn-primary btn-block mb-2"
+          >Depositar</a
+        >
+        <a href="#" id="sendMoneyBtn" class="btn btn-primary btn-block mb-2"
+          >Enviar dinero</a
+        >
+        <a href="#" id="transactionsBtn" class="btn btn-primary btn-block mb-2"
+          >Últimos Movimientos</a
+        >
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>

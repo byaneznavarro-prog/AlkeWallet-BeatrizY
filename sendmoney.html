@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Enviar dinero | Alke Wallet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <a class="navbar-brand font-weight-bold" href="#">Alke Wallet</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="deposit.html">Depositar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sendmoney.html">Enviar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="transactions.html">Movimientos</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="app-wrapper">
+      <div class="container">
+        <h2 class="text-center mb-4">Enviar dinero</h2>
+
+        <!-- SALDO DISPONIBLE -->
+        <div class="text-center mb-3">
+          <h5>Saldo disponible</h5>
+          <div class="balance" id="saldoDisponible">$0</div>
+        </div>
+
+        <!-- FORMULARIO ENVIAR DINERO -->
+        <form id="sendForm">
+          <div class="form-group">
+            <label>Destinatario</label>
+            <input
+              type="text"
+              class="form-control"
+              id="contact"
+              placeholder="Selecciona un contacto"
+              readonly
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Monto</label>
+            <input
+              type="number"
+              class="form-control"
+              id="amount"
+              placeholder="$0"
+              min="1"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-block d-none mb-2"
+            id="sendButton"
+          >
+            Enviar dinero
+          </button>
+        </form>
+
+        <!-- BOTÓN PARA ABRIR MODAL AGREGAR CONTACTO -->
+        <button
+          type="button"
+          class="btn btn-primary btn-block mb-2"
+          data-toggle="modal"
+          data-target="#addContactModal"
+        >
+          Agregar nuevo contacto
+        </button>
+
+        <!-- LISTA DE CONTACTOS -->
+        <h5 class="mt-4 mb-2">Contactos guardados</h5>
+        <ul id="contactList" class="list-group"></ul>
+
+        <!-- BOTÓN PARA VER TODOS LOS CONTACTOS -->
+        <button
+          type="button"
+          class="btn btn-info btn-block mb-2"
+          data-toggle="modal"
+          data-target="#allContactsModal"
+        >
+          Ver todos los contactos
+        </button>
+
+        <!-- VOLVER AL MENÚ -->
+        <a
+          id="volverMenu"
+          href="menu.html"
+          class="btn btn-primary btn-block mb-2"
+          >Volver al menú</a
+        >
+      </div>
+    </div>
+
+    <!-- MODAL PARA AGREGAR CONTACTO -->
+    <div
+      class="modal fade"
+      id="addContactModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="addContactModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addContactModalLabel">
+              Agregar contacto
+            </h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Cerrar"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="contactName">Nombre y Apellido</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="contactName"
+                  placeholder="Ej: Alberto Guerra"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactCbu">Número de cuenta</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="contactCbu"
+                  maxlength="22"
+                  inputmode="numeric"
+                  placeholder="Ej: 123456789"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactAlias">Alias</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="contactAlias"
+                  placeholder="Ej: Tito"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactBank">Banco</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="contactBank"
+                  placeholder="Ej: Banco Estado"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                Guardar contacto
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MODAL PARA VER TODOS LOS CONTACTOS -->
+    <div
+      class="modal fade"
+      id="allContactsModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="allContactsModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="allContactsModalLabel">
+              Todos los contactos
+            </h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Cerrar"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body" id="allContactsContainer">
+            <!-- Aquí se cargarán todos los contactos -->
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/sendmoney.js"></script>
+  </body>
+</html>

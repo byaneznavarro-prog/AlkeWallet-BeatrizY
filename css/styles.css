@@ -1,0 +1,208 @@
+/* =========================
+   PALETA ALKE WALLET (FIGMA)
+========================= */
+:root {
+  --primary: #7b6cf6;
+  --secondary: #f3eefe;
+  --accent: #f7c6e7;
+  --text-dark: #2b2b2b;
+}
+
+/* =========================
+   FONDO GENERAL
+========================= */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3eefe, #fbe4f2);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   CONTENEDOR GENERAL
+========================= */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  min-height: 520px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(123, 108, 246, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================
+   TITULOS Y TEXTO
+========================= */
+h1, h2 {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.balance {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #696969;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+.form-control {
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid #e6e6f0;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.15rem rgba(123, 108, 246, 0.25);
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #9b8cfb);
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+}
+
+.btn-outline-secondary {
+  border-radius: 14px;
+}
+
+/* =========================
+   LINKS
+========================= */
+.btn-link {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* =========================
+   LISTAS (TRANSACCIONES)
+========================= */
+.list-group-item {
+  border: none;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background: var(--secondary);
+  font-weight: 500;
+}
+
+/* =========================
+   TARJETAS RESUMEN FINANCIERO
+========================= */
+.summary-card {
+  background: var(--secondary);
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(123, 108, 246, 0.12);
+}
+
+.summary-card small {
+  color: #777;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+/*  FIX REAL DEL MONTO */
+.summary-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 6px;
+  word-break: break-word;   /* permite bajar ordenado */
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 576px) {
+  .summary-card h4 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .app-container {
+    padding: 48px;
+  }
+}
+#depositMessage {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.text-success {
+  color: green;
+}
+.text-danger {
+  color: red;
+}
+#menuMessage {
+  color: #1ca364;       /* Morado claro */
+  font-weight: 600;     /* Más grueso */
+  font-size: 1.5rem;    /* Más grande que el normal */
+  margin-top: 15px;     /* Separación de los botones */
+  transition: opacity 0.3s ease; /* Para animación opcional */
+  text-align: center;   /* Centrado */
+}
+/* =========================
+   CONTACTOS SELECCIONADOS - MORADO OSCURO TRANSPARENTE CLARITO
+========================= */
+#contactList .list-group-item.active {
+    background: rgba(123, 108, 246, 0.75); /* ligeramente más clarito que antes */
+    color: #ffffff;                         /* texto blanco */
+    border-color: transparent;
+}
+
+/* Efecto hover para los contactos */
+#contactList .list-group-item:hover {
+    background: rgba(123, 108, 246, 0.6); /* hover igual que antes */
+    cursor: pointer;
+}
+
+/* Contactos no activos */
+#contactList .list-group-item {
+    background: var(--secondary);
+    color: var(--text-dark);
+}
+
+/* Contenedor de movimientos con scroll */
+.transactions-container {
+  max-height: 300px; /* Altura fija para mostrar 5 movimientos aprox */
+  overflow-y: auto; /* Habilita scroll vertical */
+  padding-right: 5px; /* Para que la barra no cubra texto */
+  margin-bottom: 15px;
+}
+
+/* Opcional: mejorar visibilidad de scrollbar en Chrome/Edge */
+.transactions-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transactions-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.transactions-container::-webkit-scrollbar-track {
+  background-color: transparent;
+}
